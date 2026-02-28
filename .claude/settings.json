@@ -1,0 +1,4 @@
+{
+  "mcpServers": {},
+  "customInstructions": "When working with Marp slide decks (.md files containing `marp: true`), use the `marp-tools` CLI to manipulate slides instead of editing the markdown directly. The tool is installed in the project venv at .venv/bin/marp-tools.\n\nUsage: .venv/bin/marp-tools <file> <command> [args]\n\nCommands:\n  number          Add <!-- slide N --> comments to all slides\n  update          Fix / re-number existing slide comments\n  get <N>         Print content of slide N (1-based)\n  remove <N>      Remove slide N and renumber\n  add <N> --content '...'   Add slide(s) after slide N (0 = beginning)\n  add <N> --content-file f  Add slides from file after slide N\n  count           Print total number of slides\n\nAlways run `number` or `update` first to ensure slides have <!-- slide N --> markers before using get/remove/add. After any structural change the tool automatically renumbers."
+}
