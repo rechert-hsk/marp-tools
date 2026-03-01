@@ -22,8 +22,8 @@ def _split_slides(text: str) -> tuple[str | None, list[str]]:
         front_matter = fm_match.group(1)
         body = text[fm_match.end():]
 
-    # Split on --- that is on its own line (slide separator)
-    parts = re.split(r"\n---\n", body)
+    # Split on --- that is on its own line, with optional blank lines around it
+    parts = re.split(r"\n+---\n+", body)
     return front_matter, parts
 
 
@@ -33,11 +33,16 @@ def _strip_slide_comments(text: str) -> str:
 
 
 def _join_slides(front_matter: str | None, slides: list[str]) -> str:
-    """Rejoin front matter and slides into a single markdown string."""
-    body = "\n---\n".join(slides)
+    """Rejoin front matter and slides into a single markdown string.
+
+    Ensures a blank line before and after every ``---`` separator.
+    """
+    # Normalize: strip surrounding whitespace from each slide body
+    stripped = [s.strip("\n") for s in slides]
+    body = "\n\n---\n\n".join(stripped)
     if front_matter is not None:
-        return front_matter + "\n" + body
-    return body
+        return front_matter + "\n\n" + body + "\n"
+    return body + "\n"
 
 
 def number_slides(text: str) -> str:
